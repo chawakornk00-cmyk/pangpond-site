@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0b3ff 0%, #c084fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-container h2 {
+            color: #9333ea;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            color: #6b21a8;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #d8b4fe;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #9333ea;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #9333ea 0%, #c084fc 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .error {
+            color: #dc2626;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .birthday-container {
+            display: none;
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            padding: 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .birthday-container.show {
+            display: block;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .birthday-title {
+            font-size: 56px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: bounce 1s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .message {
+            background: rgba(255, 255, 255, 0.95);
+            color: #1f2937;
+            padding: 40px;
+            border-radius: 20px;
+            font-size: 20px;
+            line-height: 1.8;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            text-align: left;
+            animation: slideUp 1s ease-out 0.5s both;
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            font-style: italic;
+            animation: fadeIn 2s ease-in 2s both;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: absolute;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .balloon {
+            position: fixed;
+            bottom: -100px;
+            width: 50px;
+            height: 70px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-100vh) translateX(20px); }
+        }
+
+        .sparkle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container" id="loginContainer">
+        <h2>🎁 ล็อกอินเพื่อรับของขวัญ</h2>
+        <div class="input-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="ใส่ username">
+        </div>
+        <div class="input-group">
+            <label for="password">Password (วว/ดด/ปป)</label>
+            <input type="text" id="password" placeholder="ใส่วันเกิด">
+        </div>
+        <button class="login-btn" onclick="login()">เข้าสู่ระบบ</button>
+        <div class="error" id="error"></div>
+    </div>
+
+    <div class="birthday-container" id="birthdayContainer">
+        <h1 class="birthday-title">🎉 HAPPY BIRTHDAY ปังปอน! 🎂</h1>
+        <div class="message">
+            ขอให้มึงมีความสุขมากๆนะ กุอาจจะมีเวลามาให้มึงที่เป็นเพื่อนได้ไม่เต็มที่เพราะเราต่างคนต่างมีภาระกันมากขึ้น แต่กุรักมึงเสมอนะ มีไรบอกกันหน่อยเหอะจะเก็บไว้คนเดียวอีกนานแค่ไหน เหนื่อยเปล่าๆ กุที่เป็นเพื่อนอยู่ตรงนี้<br><br>
+            สุดท้ายก็ 20 แล้ว ใช้ชีวิตให้ดี กุเชื่อเสมอว่าสักวันมึงจะประสบความสำเร็จแน่นอน อย่าท้อในสิ่งที่ตัวเองชอบ พยายามต่อไป<br><br>
+            เป็นเพื่อนที่ดีของกุ ไปนานๆนะมึง ❤️
+        </div>
+        <div class="footer-note">
+            กุใช้เวลาทำไอเว็บนี้นานมากเลยนะ กุตั้งใจทำให้มึงมาก
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const error = document.getElementById('error');
+
+            if (username.toLowerCase() === 'ปังปอน' && password === '08/01/06') {
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('birthdayContainer').classList.add('show');
+                createEffects();
+            } else {
+                error.textContent = '❌ Username หรือ Password ไม่ถูกต้อง';
+            }
+        }
+
+        function createEffects() {
+            // สร้างลูกโป่ง
+            const colors = ['#ff69b4', '#ff1493', '#ffd700', '#00ff00', '#00bfff', '#ff6347'];
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const balloon = document.createElement('div');
+                    balloon.className = 'balloon';
+                    balloon.style.left = Math.random() * 100 + '%';
+                    balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    balloon.style.animationDelay = Math.random() * 2 + 's';
+                    balloon.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                    document.body.appendChild(balloon);
+                    setTimeout(() => balloon.remove(), 8000);
+                }, i * 200);
+            }
+
+            // สร้างดาว
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.animationDelay = Math.random() + 's';
+                    document.body.appendChild(sparkle);
+                }, i * 50);
+            }
+
+            // สร้างลูกปืน
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = -10 + 'px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 30);
+            }
+        }
+
+        // เพิ่มการกด Enter เพื่อ login
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && document.getElementById('loginContainer').style.display !== 'none') {
+                login();
+            }
+        });
+    </script>
+</body>
+</html>
